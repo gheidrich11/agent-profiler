@@ -8,7 +8,6 @@
             "type": "command",
             "command": "python",
             "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/log_event.py"],
-            "async": true,
             "statusMessage": "agent-profiler: logging tool call"
           }
         ]

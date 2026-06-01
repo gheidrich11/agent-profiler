@@ -11,3 +11,8 @@ config/efficiency.config.yaml
 *.jsonl
 debug.log
 /data/
+
+/project_docs/*
+
+# Local-only guidance file (not shared)
+/CLAUDE.md

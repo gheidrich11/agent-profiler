@@ -58,6 +58,16 @@ def short_hash(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8", "replace")).hexdigest()[:12]
 
 
+def _first(d: dict, *keys):
+    """Return the first non-None value among keys (tolerates response-shape
+    drift: e.g. totalTokens vs subagent_tokens)."""
+    for k in keys:
+        v = d.get(k)
+        if v is not None:
+            return v
+    return None
+
+
 def extract_agent_usage(tool_input, tool_response):
     """For the Agent tool, pull per-subagent metadata from the response.
 
@@ -81,15 +91,18 @@ def extract_agent_usage(tool_input, tool_response):
             # Known gap: background subagents return no usage. Expected, not an error.
             tokens = "unavailable"
         else:
+            # Accept both observed response shapes (totalTokens/... and
+            # subagent_tokens/tool_uses/duration_ms) so attribution survives
+            # response-key drift between Claude Code versions.
             usage = tool_response.get("usage")
-            total = tool_response.get("totalTokens")
+            total = _first(tool_response, "totalTokens", "subagent_tokens")
             if isinstance(usage, dict) or total is not None:
                 tokens = {
                     "total": total,
                     "usage": usage if isinstance(usage, dict) else None,
                 }
-            duration_ms = tool_response.get("totalDurationMs")
-            tool_use_count = tool_response.get("totalToolUseCount")
+            duration_ms = _first(tool_response, "totalDurationMs", "duration_ms")
+            tool_use_count = _first(tool_response, "totalToolUseCount", "tool_uses")
 
     return agent_id, agent_type, tokens, duration_ms, tool_use_count
 
@@ -154,6 +167,11 @@ def main() -> None:
     except Exception:
         raw = raw_bytes.decode("utf-8", "replace").lstrip("﻿")
     if not raw or not raw.strip():
+        # Make the most informative failure observable: distinguishes
+        # "hook ran but stdin was empty" (async-delivery issue) from
+        # "hook never ran" (no debug.log appears at all).
+        debug("empty stdin: len=%d plugin_data=%s" % (
+            len(raw_bytes), bool(os.environ.get("CLAUDE_PLUGIN_DATA"))))
         return
     try:
         event = json.loads(raw)
