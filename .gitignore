@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local user config (the .example file is committed; the real one is not)
+config/efficiency.config.yaml
+
+# Runtime data lives under ${CLAUDE_PLUGIN_DATA} (~/.claude/plugins/data/...),
+# outside this repo. These guards exist only in case anything is ever written
+# locally during development.
+*.jsonl
+debug.log
+/data/

@@ -1,0 +1,22 @@
+# agent-profiler configuration (EXAMPLE).
+# Copy to efficiency.config.yaml. Every key is optional; sensible defaults
+# apply when the file or a key is absent. Wired up in Phase 4 (hardening) -
+# present here as the documented schema only.
+
+# Map a stage label onto tool calls. Keys are stage names; values are match
+# rules (tool name, or "Tool:subtype"). Empty = no stage tagging.
+stages: {}
+  # plan:      ["Agent:Plan"]
+  # implement: ["Write", "Edit"]
+  # verify:    ["Bash:test"]
+
+# Bash commands containing any of these substrings are tagged subtype: "test".
+# Do NOT assume every Bash call is a test.
+test_patterns:
+  - "pytest"
+  - "npm test"
+  - "go test"
+  - "cargo test"
+
+# Override the event-log location. Default: ${CLAUDE_PLUGIN_DATA}/events
+# log_path: null

@@ -1,0 +1,11 @@
+{
+  "name": "agent-profiler",
+  "displayName": "Agent Profiler",
+  "version": "0.1.0",
+  "description": "On-demand, observe-only profiler for Claude Code sessions: attributes token/cost and tool-call usage to the responsible agent and stage, and renders a descriptive digest.",
+  "author": {
+    "name": "Grant Heidrich"
+  },
+  "keywords": ["profiler", "observability", "telemetry", "tokens", "cost"],
+  "license": "MIT"
+}

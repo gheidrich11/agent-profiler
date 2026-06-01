@@ -1,0 +1,15 @@
+{
+  "name": "agent-profiler-local",
+  "description": "Local marketplace hosting the agent-profiler plugin.",
+  "owner": {
+    "name": "Grant Heidrich"
+  },
+  "plugins": [
+    {
+      "name": "agent-profiler",
+      "source": "./",
+      "description": "On-demand, observe-only profiler for Claude Code sessions.",
+      "version": "0.1.0"
+    }
+  ]
+}
